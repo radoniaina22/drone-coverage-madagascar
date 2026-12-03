@@ -1,6 +1,5 @@
-import { prepareBoundaries } from './geo.mjs';
 import { searchPlaces } from './places.mjs';
-import { alignDistrictOrigins, calculateRoutes, parseOrigins } from './routes.mjs';
+import { createRouteLookup } from './routes.mjs';
 import { buildReport, routeText } from './report.mjs';
 import { createXlsx, XLSX_MIME } from './xlsx.mjs';
 import { buildWorkbookSheets } from './workbook.mjs';
@@ -18,11 +17,11 @@ const MADAGASCAR = [[-25.7, 43.1], [-11.9, 50.6]];
 let map, markerLayer, portRenderer, establishments = [];
 let ports = [], activePortId = null, portSeq = 0;
 let portSummary = { covered: 0, overlap: 0, perPort: new Map() };
-let coveredCsbs = [], routeController = null, routeResults = null, origins = null;
+let coveredCsbs = [], routeController = null, routeResults = null, routeTable = null;
 let regionHighlights = null, districtHighlights = null, excludedHighlights = null, popupCsb = null;
 let excludedDistricts = new Set(), exclusionSummary = [];
 let labelAnchors = new Map(), districtLabels = new Map(), showLabels = true;
-let popupOpen = false, popupClosedAt = 0;
+let popupOpen = false, popupClosedAt = 0, csbCount = 0;
 let resultsFilter = '';
 let sheet = { peek() {}, half() {} };
 let selectTab = () => {};
@@ -426,7 +425,7 @@ function showRouteSummary() {
     li.append(element('span', '', label), element('b', '', String(value)));
     issues.append(li);
   }
-  box.append(kpis, issues, element('p', 'route-foot', 'Origine : chef-lieu de chaque district.'));
+  box.append(kpis, issues, element('p', 'route-foot', `Origine : chef-lieu de chaque district. ${routeNetwork}.`));
   const outsideCount = values.filter(result => result.origin?.outsideBoundary).length;
   if (outsideCount) box.append(element('p', 'route-warn', `${outsideCount} CSB associés à un chef-lieu hors de la limite du district : coordonnées ou limites à vérifier.`));
   box.hidden = false;
@@ -440,36 +439,22 @@ async function runRoadAnalysis() {
   $('route-calculate').disabled = true;
   setRouteBusy(true);
   $('route-summary').hidden = true;
-  $('route-status').textContent = 'Préparation du calcul local…';
+  $('route-status').textContent = 'Chargement des trajets précalculés…';
   renderResults(coveredCsbs);
   let failed = false;
   try {
-    if (!origins) {
-      const response = await fetch('data/chefs-lieux-districts-fournis.geojson', { signal: current.signal });
-      if (!response.ok) throw new Error(`Chargement des chefs-lieux impossible (${response.status}).`);
-      const parsed = parseOrigins(await response.json());
-      $('route-status').textContent = 'Chargement des limites détaillées des districts…';
-      const districts = await loadFullDistricts();
-      if (routeController !== current) return;
-      origins = alignDistrictOrigins(parsed, districts);
-    }
-    await calculateRoutes(coveredCsbs, origins, {
-      signal: current.signal,
-      onResult(csb, result) {
-        if (routeController !== current) return;
-        routeResults.set(csb, result);
-        $('route-status').textContent = `Calcul local en cours : ${routeResults.size} / ${coveredCsbs.length} CSB traités.`;
-        $('route-progress-bar').style.width = `${(routeResults.size / coveredCsbs.length) * 100}%`;
-        if (popupCsb === csb) refreshPopup();
-      }
-    });
+    routeTable ??= loadRouteTable();
+    const { lookup } = await routeTable;
     if (routeController !== current) return;
-    $('route-status').textContent = 'Calcul terminé. Les trajets introuvables ne prouvent pas une impossibilité d’accès.';
+    for (const csb of coveredCsbs) routeResults.set(csb, lookup(csb.index, csb.district));
+    $('route-progress-bar').style.width = '100%';
+    if (popupCsb && routeResults.has(popupCsb)) refreshPopup();
+    $('route-status').textContent = 'Trajets affichés. Les trajets introuvables ne prouvent pas une impossibilité d’accès.';
   } catch (error) {
     if (routeController !== current) return;
     failed = true;
     console.error(error);
-    $('route-status').textContent = `Calcul interrompu : ${error.message} Vérifiez les données et le moteur OSRM local, puis réessayez.`;
+    $('route-status').textContent = `Trajets indisponibles : ${error.message} Réessayez plus tard.`;
   } finally {
     if (routeController === current) {
       routeController = null;
@@ -477,7 +462,7 @@ async function runRoadAnalysis() {
       setRouteBusy(false);
       showRouteSummary();
       renderResults(coveredCsbs);
-      toast(failed ? 'Calcul routier interrompu — vérifiez le moteur OSRM local.' : 'Trajets routiers calculés.', failed ? 'warn' : '');
+      toast(failed ? 'Trajets routiers indisponibles.' : 'Trajets routiers affichés.', failed ? 'warn' : '');
     }
   }
 }
@@ -933,7 +918,7 @@ function computeCoverage() {
   portSummary = summarizePorts(assessments, ports);
   coveredCsbs = covered;
   exclusionSummary = summarizeExclusions();
-  clearRoutes(!ports.length ? 'Placez au moins un drone port.' : covered.length ? 'Prêt à calculer les trajets routiers localement.' : 'Aucun CSB couvert à analyser.');
+  clearRoutes(!ports.length ? 'Placez au moins un drone port.' : covered.length ? 'Prêt à afficher les trajets routiers.' : 'Aucun CSB couvert à analyser.');
 }
 
 let fullRenderTimer = null;
@@ -1178,14 +1163,17 @@ function applyHighlights() {
   updateDistrictLabels();
 }
 
-/* Full-resolution districts (17 MB) are only needed to check chef-lieu positions for road routing. */
-let fullDistricts = null;
-function loadFullDistricts() {
-  fullDistricts ??= loadJson('data/districts-fournis.geojson').then(prepareBoundaries).catch(error => {
-    fullDistricts = null;
+/* Road distances are pre-computed once (scripts/prepare-routes.mjs) and loaded on the first request. */
+let routeNetwork = 'Distances précalculées';
+function loadRouteTable() {
+  return loadJson('data/app/routes.json').then(table => {
+    const lookup = createRouteLookup(table, csbCount);
+    if (typeof table.network === 'string') routeNetwork = table.network;
+    return { lookup };
+  }).catch(error => {
+    routeTable = null;
     throw error;
   });
-  return fullDistricts;
 }
 
 async function loadJson(path) {
@@ -1541,11 +1529,12 @@ async function init() {
       });
     markerLayer = L.layerGroup().addTo(map);
     const csbRenderer = L.canvas({ padding: 0.3, tolerance: 1 });
-    for (const entry of data.csb) {
+    csbCount = data.csb.length;
+    for (const [index, entry] of data.csb.entries()) {
       const [name, lon, lat, regionIndex, districtIndex] = Array.isArray(entry) ? entry : [];
       if (typeof name !== 'string' || !Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) continue;
       const coordinates = [lon, lat];
-      const csb = { name, coordinates, covered: false, covering: [], serving: null, nearest: null, styleKey: 'off', region: data.regions[regionIndex] ?? null, district: data.districts[districtIndex] ?? null };
+      const csb = { index, name, coordinates, covered: false, covering: [], serving: null, nearest: null, styleKey: 'off', region: data.regions[regionIndex] ?? null, district: data.districts[districtIndex] ?? null };
       csb.marker = L.circleMarker([coordinates[1], coordinates[0]], { ...defaultStyle, renderer: csbRenderer, bubblingMouseEvents: false }).addTo(markerLayer);
       csb.marker.bindPopup(() => createCsbPopup(csb), { maxWidth: 300, autoPanPaddingTopLeft: L.point(mobileQuery.matches ? 20 : 440, 90) });
       csb.marker.on('popupopen', () => { popupCsb = csb; refreshPopup(); });

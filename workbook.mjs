@@ -94,7 +94,7 @@ export function buildWorkbookSheets({ establishments, covered, ports, portStats,
     ['CSB retirés par les exclusions', exclusions.reduce((sum, entry) => sum + entry.count, 0)],
     ['Districts concernés', new Set(sorted.filter(c => c.district).map(c => `${c.region || ''}\u0000${c.district}`)).size],
     ['Régions concernées', new Set(sorted.filter(c => c.region).map(c => c.region)).size],
-    ['Calcul routier', routeResults ? (routeRunning ? 'En cours — résultats partiels' : 'Effectué (chef-lieu de district, profil voiture OSRM local)') : 'Non effectué'],
+    ['Calcul routier', routeResults ? (routeRunning ? 'En cours — résultats partiels' : 'Effectué (chef-lieu de district, distances précalculées, profil voiture OSRM sur OpenStreetMap)') : 'Non effectué'],
     ['Drone port desservant', 'Port le plus proche parmi ceux dont le rayon atteint le CSB.'],
     ['Méthode', 'Distance à vol d’oiseau (formule de Haversine), sans relief, météo, autonomie réelle, réglementation ni zones interdites.'],
     ['Limites administratives', 'Fournies par l’utilisateur ; attributions géographiques indicatives. Les catégories « non déterminée » ne sont pas comptées comme districts ou régions connus.']

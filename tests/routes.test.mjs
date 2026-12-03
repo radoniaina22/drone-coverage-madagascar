@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateRoutes, parseOrigins, alignDistrictOrigins } from '../routes.mjs';
+import { calculateRoutes, createRouteLookup, parseOrigins, alignDistrictOrigins } from '../routes.mjs';
 import { prepareBoundaries } from '../geo.mjs';
 
 const point = (district, name, coordinates) => ({
@@ -112,4 +112,23 @@ test('découpage des grandes matrices et vérification des réponses', async t =
       : { code: 'Ok', distances: [[-1]] }
   }));
   await assert.rejects(calculateRoutes(csbs.slice(0, 1), origins), /invalide/);
+});
+
+test('lecture des trajets précalculés, avec un chef-lieu partagé par district', () => {
+  const table = {
+    origins: { A: ['Ville', 47, -19, 0], B: ['Bourg', 48, -20, 1] },
+    routes: [12345, 'no_destination_road', 'missing_origin', 'no_origin_road', 678]
+  };
+  const lookup = createRouteLookup(table, 5);
+  const first = lookup(0, 'A');
+  assert.deepEqual(first, { status: 'ok', origin: { name: 'Ville', coordinates: [47, -19], outsideBoundary: false }, distance: 12345 });
+  assert.equal(lookup(4, 'A').origin, first.origin);
+  assert.deepEqual(lookup(1, 'B'), { status: 'no_destination_road', origin: { name: 'Bourg', coordinates: [48, -20], outsideBoundary: true } });
+  assert.deepEqual(lookup(2, null), { status: 'missing_origin' });
+  assert.equal(lookup(3, 'A').status, 'no_origin_road');
+  assert.throws(() => createRouteLookup(table, 4), /ne correspondent plus/);
+  assert.throws(() => createRouteLookup({ ...table, routes: [1, 'inconnu', 2, 3, 4] }, 5), /invalide/);
+  assert.throws(() => createRouteLookup({ ...table, routes: [-1, 1, 2, 3, 4] }, 5), /invalide/);
+  assert.throws(() => createRouteLookup({ origins: { A: ['Ville', null, -19, 0] }, routes: [] }, 0), /invalide/);
+  assert.throws(() => createRouteLookup(null, 0), /invalide/);
 });

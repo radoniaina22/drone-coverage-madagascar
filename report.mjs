@@ -293,7 +293,7 @@ export function buildReport(container, { establishments, covered, ports, portSta
       body.append(row);
     }
     list.append(body);
-    routes.append(routeKpis, list, el('p', 'rp-note', 'Origine : chef-lieu de chaque district, profil voiture OSRM local. Distances estimées sans garantie de praticabilité ; un trajet introuvable ne prouve pas une impossibilité d’accès.'));
+    routes.append(routeKpis, list, el('p', 'rp-note', 'Origine : chef-lieu de chaque district, distances précalculées avec le profil voiture OSRM sur le réseau OpenStreetMap. Distances estimées sans garantie de praticabilité ; un trajet introuvable ne prouve pas une impossibilité d’accès.'));
     container.append(routes);
   }
 

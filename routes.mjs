@@ -68,6 +68,34 @@ export function alignDistrictOrigins(origins, districts) {
   return aligned;
 }
 
+export const ROUTE_STATUSES = ['missing_origin', 'no_origin_road', 'no_destination_road', 'no_route'];
+
+/**
+ * Reads the pre-computed road table (data/app/routes.json, built by scripts/prepare-routes.mjs).
+ * Returns lookup(index, district) → { status, origin, distance } with the same shape calculateRoutes
+ * reports, where index is the CSB position in data/app/csb.json. One origin object per district.
+ */
+export function createRouteLookup(table, csbCount) {
+  const invalid = () => new Error('Fichier des trajets précalculés invalide. Relancez « node scripts/prepare-routes.mjs ».');
+  if (!Array.isArray(table?.routes) || !table.origins || typeof table.origins !== 'object') throw invalid();
+  if (table.routes.length !== csbCount) throw new Error('Les trajets précalculés ne correspondent plus aux CSB. Relancez « node scripts/prepare-routes.mjs ».');
+  for (const entry of table.routes) {
+    if (!(typeof entry === 'number' ? Number.isFinite(entry) && entry >= 0 : ROUTE_STATUSES.includes(entry))) throw invalid();
+  }
+  const origins = new Map();
+  for (const [district, value] of Object.entries(table.origins)) {
+    const [name, lon, lat, outside] = Array.isArray(value) ? value : [];
+    if (typeof name !== 'string' || !Number.isFinite(lon) || !Number.isFinite(lat)) throw invalid();
+    origins.set(district, { name, coordinates: [lon, lat], outsideBoundary: outside === 1 });
+  }
+  return (index, district) => {
+    const entry = table.routes[index];
+    const origin = (district && origins.get(district)) || undefined;
+    if (typeof entry === 'number') return { status: 'ok', origin, distance: entry };
+    return entry === 'missing_origin' ? { status: entry } : { status: entry ?? 'missing_origin', origin };
+  };
+}
+
 async function request(path, params, signal) {
   const url = new URL(path, OSRM);
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);

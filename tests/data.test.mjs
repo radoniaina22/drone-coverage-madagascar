@@ -65,3 +65,16 @@ test('simplified boundaries keep every named area with valid rings', () => {
     }
   }
 });
+
+test('pre-computed routes match their sources (run scripts/prepare-routes.mjs with OSRM if this fails)', async () => {
+  const { ROUTES_OUTPUT, routeSourceHashes } = await import('../scripts/prepare-routes.mjs');
+  const { createRouteLookup } = await import('../routes.mjs');
+  const table = JSON.parse(read(ROUTES_OUTPUT));
+  assert.deepEqual(table.sources, routeSourceHashes(), `${ROUTES_OUTPUT} n’est plus à jour`);
+  const { csb, districts } = JSON.parse(read(OUTPUTS.csb));
+  const lookup = createRouteLookup(table, csb.length);
+  csb.forEach(([, , , , district], index) => {
+    const route = lookup(index, districts[district]);
+    if (route.status !== 'missing_origin') assert.ok(route.origin, `CSB ${index} : chef-lieu absent du fichier des trajets`);
+  });
+});

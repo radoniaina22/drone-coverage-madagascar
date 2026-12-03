@@ -28,7 +28,7 @@ Le bouton **Rapport** (en haut à droite, actif dès qu'un drone port est placé
 
 La recherche sur la carte localise des lieux à Madagascar : saisir un nom, lancer la recherche et choisir un résultat pour y déplacer la carte. Cela ne modifie pas les drone ports. Les termes saisis sont envoyés au service public [Photon](https://github.com/komoot/photon#demo-server) ; ne pas y saisir de données sensibles. Le service de démonstration ne garantit pas sa disponibilité et peut limiter les utilisations intensives.
 
-Après avoir démarré le moteur routier local décrit ci-dessous, sélectionner une zone et cliquer sur **Calculer les trajets routiers**. L'origine est le chef-lieu du district de chaque CSB, à partir du fichier fourni par l'utilisateur. La synthèse compte les trajets calculés, les origines manquantes, les points non raccordés et les trajets introuvables. La distance de chaque trajet apparaît dans la liste des CSB ; la moyenne ne porte que sur les trajets calculés. Les durées ne sont pas affichées faute de données fiables sur les conditions de terrain. Modifier la zone annule le calcul et efface les anciens résultats.
+Dans l'onglet **Trajets**, cliquer sur **Afficher les trajets routiers** pour les CSB couverts. Les distances sont précalculées une fois pour tous les CSB (voir ci-dessous) : aucun moteur routier n'est nécessaire pour consulter l'application, y compris en ligne. L'origine est le chef-lieu du district de chaque CSB, à partir du fichier fourni par l'utilisateur. La synthèse compte les trajets calculés, les origines manquantes, les points non raccordés et les trajets introuvables. La distance de chaque trajet apparaît dans la liste des CSB ; la moyenne ne porte que sur les trajets calculés. Les durées ne sont pas affichées faute de données fiables sur les conditions de terrain. Modifier la zone efface les résultats affichés.
 
 ## Données et limites
 
@@ -40,7 +40,7 @@ Après avoir démarré le moteur routier local décrit ci-dessous, sélectionner
 
 ### Données préparées pour le démarrage
 
-Au démarrage, l'application ne charge que `data/app/csb.json` (environ 100 Ko) : les CSB retenus avec leur région et leur district, pré-calculés sur les limites fournies en pleine résolution. Les contours simplifiés `data/app/regions.geojson` et `data/app/districts.geojson` (tolérance d'environ 110 m) sont chargés ensuite en arrière-plan et servent uniquement à colorer les zones concernées. Le fichier détaillé des districts n'est téléchargé qu'au premier calcul routier, pour vérifier la position des chefs-lieux.
+Au démarrage, l'application ne charge que `data/app/csb.json` (environ 100 Ko) : les CSB retenus avec leur région et leur district, pré-calculés sur les limites fournies en pleine résolution. Les contours simplifiés `data/app/regions.geojson` et `data/app/districts.geojson` (tolérance d'environ 110 m) sont chargés ensuite en arrière-plan et servent uniquement à colorer les zones concernées. Les trajets précalculés `data/app/routes.json` (environ 25 Ko) ne sont chargés qu'au premier affichage des trajets.
 
 Après toute modification de `data/etablissements.geojson`, `data/regions-fournies.geojson` ou `data/districts-fournis.geojson`, régénérer ces fichiers :
 
@@ -57,6 +57,18 @@ Le fichier `data/chefs-lieux-districts-fournis.geojson` contient 120 points four
 Le district cartographique Antananarivo Renivohitra regroupe les six unités Antananarivo I à VI du fichier des chefs-lieux : aucun point unique ne peut lui être attribué sans hypothèse supplémentaire, et les CSB concernés sont signalés sans origine. Onze des points associés sont hors de leur polygone de district, notamment des centres communs aux districts I et II. Ils sont utilisés tels que fournis mais signalés dans la synthèse et la liste ; les coordonnées, le découpage ou leur correspondance doivent être vérifiés. Les CSB hors de tout district restent également sans origine. Le fichier historique `data/chefs-lieux-candidats.csv` est conservé mais n'est plus utilisé dans les calculs.
 
 Le réseau [Geofabrik](https://download.geofabrik.de/africa/madagascar.html) est préparé pour [OSRM](https://project-osrm.org/) avec le profil voiture. Les [exports routiers HOTOSM](https://data.humdata.org/dataset/hotosm_mdg_roads) offrent aussi des données SIG. La couverture, le type et l'état des routes restent incomplets ; une route cartographiée n'est pas une garantie de praticabilité. Les distances correspondent aux trajets les plus rapides selon le profil, pas nécessairement aux plus courts. Les vitesses ne sont pas calibrées localement. Un trajet introuvable ne prouve pas une impossibilité d'accès. Les points sont rattachés au réseau à 1 km au maximum ; les portions entre chaque point et le réseau ne sont pas incluses dans les distances. Aucune distance à vol d'oiseau ne remplace un trajet manquant.
+
+### Précalcul des trajets
+
+Le trajet ne dépend que du CSB et du chef-lieu de son district, pas des drone ports : toutes les distances sont donc calculées une seule fois avec le moteur OSRM local, puis enregistrées dans `data/app/routes.json` (une entrée par CSB de `data/app/csb.json`, dans le même ordre). La vérification des chefs-lieux hors de leur district utilise les limites fournies en pleine résolution. Les coordonnées des CSB ne sont transmises qu'au moteur local.
+
+Après `node scriptsprepare-data.mjs`, après une modification du fichier des chefs-lieux ou après une reconstruction du réseau OSRM, démarrer le moteur local (ci-dessous) puis exécuter :
+
+```powershell
+node scriptsprepare-routes.mjs
+```
+
+Le calcul dure environ 1 min 30. Le test `testsdata.test.mjs` échoue si `data/app/routes.json` ne correspond plus à ses sources. Si l'extrait OpenStreetMap change, mettre à jour sa date dans la constante `NETWORK` du script.
 
 ### Démarrer le moteur local
 

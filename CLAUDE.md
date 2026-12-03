@@ -9,7 +9,21 @@ Drone Coverage Madagascar: a static web app that shows which health centres (CSB
 - Tests (Node's built-in runner, Node ≥ 22 for auto-discovery): `node --test` from the project root runs every `tests/*.test.mjs`.
   (`data.test.mjs` rebuilds the prepared data, ~8 s.)
 - After changing any source file in `data/` (établissements, régions, districts): `node scripts\prepare-data.mjs`, and keep the regenerated `data/app/*` files with the sources.
-- Road routing needs the local OSRM Docker container on `127.0.0.1:5000` (commands in README). The app still works without it; only the "Trajets" tab fails gracefully.
+- Road distances are pre-computed: the app never calls OSRM. After `prepare-data.mjs`, a chefs-lieux change or an OSRM rebuild, start the local OSRM Docker container on `127.0.0.1:5000` (commands in README) and run `node scriptsprepare-routes.mjs` (~90 s) to regenerate `data/app/routes.json`; `data.test.mjs` fails when it no longer matches its source hashes. Update the `NETWORK` constant in the script if the OSM extract changes.
+
+## Repository & deployment
+
+- Public GitHub repo: https://github.com/radoniaina22/drone-coverage-madagascar (branch `main`, account `radoniaina22`, published 2026-12-03). Everything committed here is public, including this file: never put private information (personal email, credentials, internal notes) in it.
+- Live site: GitHub Pages, served from `main` at the repo root → https://radoniaina22.github.io/drone-coverage-madagascar/. Every push to `main` redeploys within a minute or so; check with `gh api repos/radoniaina22/drone-coverage-madagascar/pages --jq .status` (`built`).
+- The site lives under the `/drone-coverage-madagascar/` subpath: keep every URL relative (`data/app/csb.json`, `app.js`), never starting with `/`.
+- `.nojekyll` at the root makes Pages serve the files as they are; keep it.
+- No licence on purpose (all rights reserved, © 2026 Radoniaina Ratovondriaka): don't add a LICENSE file without the owner's say-so.
+- Publishing the data (CSB coordinates, provided boundaries and chefs-lieux) was explicitly authorized by the owner. `data/app/*` must stay committed, since the live site needs it.
+- `data/osrm/` (740 MB, some files over GitHub's 100 MB limit) is in `.gitignore`; it is regenerated locally (see README). Never commit it, or any other file over 100 MB.
+- `.gitattributes` sets `data/** -text` so data files keep their exact bytes. Without it, CRLF conversion on Windows clones changes the source hashes: the study `data` fingerprint and `data.test.mjs` would break.
+- The "Trajets" tab works on the live site: it reads the pre-computed `data/app/routes.json` (no routing server online). Regenerate and push it whenever its sources change.
+- Git identity is set for this repo only: name `Radoniaina Ratovondriaka`, email = GitHub noreply address (`<id>+radoniaina22@users.noreply.github.com`), so no personal address appears in public commits.
+- Run `node --test` before pushing.
 
 ## Files
 
@@ -23,11 +37,12 @@ Drone Coverage Madagascar: a static web app that shows which health centres (CSB
 | `study.mjs` | Study file format (pure, tested): `serializeStudy` / `parseStudy` (validation, French errors, slot reassignment), `dataFingerprint`, `studyFileName`, `localDate` |
 | `workbook.mjs` | Builds the Excel sheets from the coverage state (pure, tested) |
 | `geo.mjs` | Haversine distance, point-in-polygon boundary lookup (pure, tested) |
-| `routes.mjs` | Chef-lieu parsing/alignment and OSRM batching (pure + fetch, tested) |
+| `routes.mjs` | Chef-lieu parsing/alignment and OSRM batching (pure + fetch, used by the prepare script), `createRouteLookup` reading the pre-computed table in the app (tested) |
 | `places.mjs` | Photon geocoder search (tested) |
 | `report.mjs` | Builds the printable A4 study report DOM (SVG maps drawn from data, not tiles) |
 | `xlsx.mjs` | Dependency-free .xlsx writer (store-only ZIP + SpreadsheetML), tested |
 | `scripts/prepare-data.mjs` | Node script: pre-computes CSB region/district attribution on full boundaries → `data/app/csb.json`, and Douglas–Peucker-simplified boundaries with a `label` anchor per area → `data/app/{regions,districts}.geojson` |
+| `scripts/prepare-routes.mjs` | Node script (needs local OSRM): road distance chef-lieu → every CSB → `data/app/routes.json`, one entry per row of `csb.json` (distance in metres or a status code), plus the origins used per district and the source hashes |
 | `data/app/` | Generated startup data (~1.8 MB total). Never edit by hand; regenerate with the script |
 | `data/` | Source GeoJSON inputs (some files are 10–30 MB) and prepared OSRM files — never rewrite or reformat them |
 
@@ -59,7 +74,7 @@ Keep business logic in the `.mjs` modules (testable in Node, no DOM) and DOM wor
 
 ## Gotchas
 
-- Startup loading is deliberately staged: boot waits only for `data/app/csb.json`; simplified boundaries load in the background (`applyHighlights()` re-applies colours once ready); the 17 MB `districts-fournis.geojson` is fetched lazily by `loadFullDistricts()` on the first road analysis, because the chef-lieu "outside its district" check must use full-resolution polygons. Don't move heavy files back onto the startup path, and don't use the simplified boundaries for any computation.
+- Startup loading is deliberately staged: boot waits only for `data/app/csb.json`; simplified boundaries load in the background (`applyHighlights()` re-applies colours once ready); the pre-computed `data/app/routes.json` is fetched only on the first "Afficher les trajets routiers". The 17 MB `districts-fournis.geojson` is never loaded by the app: the chef-lieu "outside its district" check (full-resolution polygons) is done once in `prepare-routes.mjs` and stored in `routes.json`. Don't move heavy files back onto the startup path, and don't use the simplified boundaries for any computation.
 
 - Never set `position` on a Leaflet `divIcon` class (`.port-marker`, `.radar`, `.click-ripple`, `.search-marker`…). Leaflet relies on `.leaflet-marker-icon { position: absolute }`; a `position: relative` override makes markers stack in normal flow, so with several ports each marker drifts further down (22 px per port). Pseudo-elements are already anchored by the absolute positioning.
 - Never animate or set `transform` on an element Leaflet positions itself (`.leaflet-popup`, `.leaflet-marker-icon`, `.leaflet-tooltip`, panes): Leaflet places them with an inline `transform: translate3d(…)`, and a CSS animation/transition on `transform` overrides it — the popup then jumps to the map's top-left corner. Animate the independent `translate` / `scale` / `rotate` properties (as `@keyframes popup-in` does), or animate a child element instead.
