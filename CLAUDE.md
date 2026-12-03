@@ -14,8 +14,8 @@ Drone Coverage Madagascar: a static web app that shows which health centres (CSB
 ## Repository & deployment
 
 - Public GitHub repo: https://github.com/radoniaina22/drone-coverage-madagascar (branch `main`, account `radoniaina22`, published 2026-12-03). Everything committed here is public, including this file: never put private information (personal email, credentials, internal notes) in it.
-- Live site: GitHub Pages, served from `main` at the repo root → https://radoniaina22.github.io/drone-coverage-madagascar/. Every push to `main` redeploys within a minute or so; check with `gh api repos/radoniaina22/drone-coverage-madagascar/pages --jq .status` (`built`).
-- The site lives under the `/drone-coverage-madagascar/` subpath: keep every URL relative (`data/app/csb.json`, `app.js`), never starting with `/`.
+- Live site: GitHub Pages, served from `main` at the repo root, on the custom domain https://coverage.qbox-logistic.org/ (set by the `CNAME` file at the root: keep it; the github.io address redirects there). Every push to `main` redeploys within a minute or so; check with `gh api repos/radoniaina22/drone-coverage-madagascar/pages --jq .status` (`built`).
+- Keep every URL relative so the site works both on the custom domain and under the github.io `/drone-coverage-madagascar/` subpath (`data/app/csb.json`, `app.js`), never starting with `/`.
 - `.nojekyll` at the root makes Pages serve the files as they are; keep it.
 - No licence on purpose (all rights reserved, © 2026 Radoniaina Ratovondriaka): don't add a LICENSE file without the owner's say-so.
 - Publishing the data (CSB coordinates, provided boundaries and chefs-lieux) was explicitly authorized by the owner. `data/app/*` must stay committed, since the live site needs it.
