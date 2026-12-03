@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070b">
+  <meta name="author" content="Radoniaina Ratovondriaka">
+  <meta name="copyright" content="© 2026 Radoniaina Ratovondriaka">
+  <title>Drone Coverage | Madagascar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Écran de démarrage -->
+  <div id="loading" class="boot" role="status" aria-live="polite">
+    <div class="boot-core">
+      <div class="boot-orbit" aria-hidden="true">
+        <span class="orbit orbit-1"></span><span class="orbit orbit-2"></span><span class="orbit orbit-3"></span>
+        <svg class="drone drone-xl" viewBox="0 0 64 64" fill="none">
+          <g class="rotor" style="--o:14px 14px"><circle cx="14" cy="14" r="9"/><path d="M6 14h16"/></g>
+          <g class="rotor" style="--o:50px 14px"><circle cx="50" cy="14" r="9"/><path d="M42 14h16"/></g>
+          <g class="rotor" style="--o:14px 50px"><circle cx="14" cy="50" r="9"/><path d="M6 50h16"/></g>
+          <g class="rotor" style="--o:50px 50px"><circle cx="50" cy="50" r="9"/><path d="M42 50h16"/></g>
+          <path class="frame" d="M20 20l8 8m16-8-8 8M20 44l8-8m16 8-8-8"/>
+          <rect class="body" x="26" y="26" width="12" height="12" rx="4"/>
+        </svg>
+      </div>
+      <div class="boot-word">drone<em>coverage</em></div>
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
+      <p class="boot-text">Chargement des données géographiques…</p>
+      <p class="boot-copyright">© 2026 Radoniaina Ratovondriaka</p>
+    </div>
+  </div>
+
+  <div class="app">
+    <div id="map" aria-label="Carte de couverture des CSB à Madagascar" role="region"></div>
+    <div class="map-vignette" aria-hidden="true"></div>
+
+    <!-- Barre supérieure -->
+    <header class="topbar reveal" style="--d:0">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="drone" viewBox="0 0 64 64" fill="none">
+            <g class="rotor" style="--o:14px 14px"><circle cx="14" cy="14" r="9"/><path d="M6 14h16"/></g>
+            <g class="rotor" style="--o:50px 14px"><circle cx="50" cy="14" r="9"/><path d="M42 14h16"/></g>
+            <g class="rotor" style="--o:14px 50px"><circle cx="14" cy="50" r="9"/><path d="M6 50h16"/></g>
+            <g class="rotor" style="--o:50px 50px"><circle cx="50" cy="50" r="9"/><path d="M42 50h16"/></g>
+            <path class="frame" d="M20 20l8 8m16-8-8 8M20 44l8-8m16 8-8-8"/>
+            <rect class="body" x="26" y="26" width="12" height="12" rx="4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">drone<em>coverage</em></span>
+          <span class="brand-sub"><i class="live-dot"></i>Madagascar · planification</span>
+        </div>
+      </div>
+
+      <div class="map-search">
+        <form id="place-search" role="search">
+          <label class="sr-only" for="place-query">Rechercher un lieu à Madagascar</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="place-query" type="search" placeholder="Rechercher un lieu…" autocomplete="off" required aria-describedby="search-privacy">
+          <kbd class="kbd" aria-hidden="true">/</kbd>
+          <button type="submit" id="place-submit" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+        <div class="search-pop">
+          <div id="place-results" class="place-results" hidden></div>
+          <p id="place-status" class="place-status" role="status" aria-live="polite" hidden></p>
+          <p id="search-privacy" class="search-privacy">Recherche via Photon / OpenStreetMap · ne saisissez pas de données sensibles.</p>
+        </div>
+      </div>
+
+      <div class="top-right">
+      <div class="study-actions" role="group" aria-label="Fichier d’étude">
+        <button id="study-open" class="top-btn" type="button" title="Ouvrir une étude enregistrée (.json) — ou glisser le fichier sur la carte">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.5v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-6.2L10.5 5.5h-5a2 2 0 0 0-2 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="open-arrow" d="M12 16.5v-5m0 0-2.2 2.2M12 11.5l2.2 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Ouvrir</span>
+        </button>
+        <button id="study-save" class="top-btn" type="button" disabled title="Enregistrer l’étude dans un fichier (.json)">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5h11.2L20.5 7.8V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 3.5v4.5h8V3.5M7.5 20.5v-6h9v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>Enregistrer</span>
+          <i class="dirty-dot" aria-hidden="true"></i>
+        </button>
+        <input id="study-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <button id="print-report-button" class="print-btn" type="button" disabled title="Imprimer le rapport de l’étude (Ctrl+P)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17H4.5V10a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v7H17" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="print-sheet" d="M7 14h10v6.5H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16.5" cy="12" r="1" fill="currentColor"/></svg>
+        <span>Rapport</span>
+      </button>
+      <div class="map-switch" role="group" aria-label="Fond de carte">
+        <span class="switch-glider" aria-hidden="true"></span>
+        <button id="map-dark" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Nuit</span></button>
+        <button id="map-standard" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 4-6 2.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Zm0 0v13m6-10.5v13" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Plan</span></button>
+        <button id="map-satellite" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.6 5.1 3.6 8.5s-1.1 6.2-3.6 8.5c-2.5-2.3-3.6-5.1-3.6-8.5S9.5 5.8 12 3.5Z" stroke="currentColor" stroke-width="1.8"/></svg><span>Satellite</span></button>
+      </div>
+      </div>
+    </header>
+
+    <!-- Panneau principal / bottom sheet mobile -->
+    <aside class="panel reveal" id="panel" style="--d:1" aria-label="Paramètres et résultats">
+      <button class="sheet-grip" id="sheet-grip" type="button" aria-label="Agrandir ou réduire le panneau" aria-expanded="false"><span></span></button>
+
+      <div class="panel-head">
+        <div class="eyebrow"><i class="live-dot"></i>Étude de faisabilité</div>
+        <h1>Couverture <em>de livraison</em></h1>
+        <p class="intro">Placez un ou plusieurs drone ports et visualisez les établissements de santé accessibles par drone.</p>
+      </div>
+
+      <div class="kpis" role="region" aria-label="Synthèse de la zone">
+        <div class="kpi kpi-main">
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 44 44"><circle class="ring-track" cx="22" cy="22" r="19"/><circle class="ring-fill" id="coverage-ring" cx="22" cy="22" r="19"/></svg>
+            <span id="coverage-pct">0%</span>
+          </div>
+          <div class="kpi-text"><strong id="csb-count">—</strong><span>CSB couverts</span></div>
+        </div>
+        <div class="kpi"><strong id="district-count">—</strong><span>Districts</span></div>
+        <div class="kpi"><strong id="region-count">—</strong><span>Régions</span></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <span class="tab-ink" aria-hidden="true"></span>
+        <button class="tab" role="tab" id="tab-zone" aria-controls="pane-zone" aria-selected="true" type="button">Zone</button>
+        <button class="tab" role="tab" id="tab-results" aria-controls="pane-results" aria-selected="false" tabindex="-1" type="button">Établissements <span class="tab-badge" id="results-badge">0</span></button>
+        <button class="tab" role="tab" id="tab-routes" aria-controls="pane-routes" aria-selected="false" tabindex="-1" type="button">Trajets</button>
+      </div>
+
+      <div class="panes">
+        <!-- ZONE -->
+        <section class="pane" id="pane-zone" role="tabpanel" aria-labelledby="tab-zone">
+          <div class="study-name">
+            <label for="study-name">Nom de l’étude</label>
+            <input id="study-name" type="text" maxlength="80" placeholder="Étude sans titre" autocomplete="off">
+            <span class="study-status" id="study-status" role="status" aria-live="polite">Non enregistrée</span>
+          </div>
+          <div class="step"><span class="step-n">01</span><span>Drone ports</span><span class="step-count" id="port-count">0 / 8</span></div>
+          <div class="ports" id="ports" role="list" aria-label="Drone ports"></div>
+          <div class="ports-empty" id="ports-empty">
+            <div class="center-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5v4m0 13v4M1.5 12h4m13 0h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <div class="center-text">
+              <strong>Aucun drone port</strong>
+              <span class="center-help">Cliquez sur la carte pour placer un drone port, ou sur un CSB puis « Ajouter un drone port ici ». Jusqu’à 8 ports.</span>
+            </div>
+          </div>
+          <p class="ports-help" id="ports-help" hidden>Clic sur la carte : nouveau port · glisser un port : le déplacer · clic sur un port : le sélectionner · clic sur le nom d’un district : l’exclure ou le réintégrer.</p>
+          <p class="overlap-note" id="overlap-note" hidden></p>
+          <div class="exclusions" id="exclusions" hidden>
+            <div class="exclusions-head"><span>Districts exclus</span><span id="exclusion-count"></span></div>
+            <div class="chips" id="exclusion-chips"></div>
+          </div>
+
+          <div class="step"><span class="step-n">02</span><span>Rayon de vol</span><span class="step-count" id="radius-target">prochain port</span></div>
+          <div class="radius">
+            <div class="radius-value">
+              <label for="radius" class="sr-only">Rayon de couverture en kilomètres</label>
+              <input id="radius" type="number" min="1" max="300" step="1" value="50" inputmode="numeric">
+              <span class="radius-unit">km</span>
+            </div>
+            <input id="radius-slider" class="slider" type="range" min="1" max="300" step="1" value="50" aria-label="Rayon de couverture en kilomètres">
+            <div class="range-labels" aria-hidden="true"><span>1 km</span><span>150</span><span>300 km</span></div>
+            <div class="presets" role="group" aria-label="Rayons prédéfinis">
+              <button type="button" data-km="10">10</button>
+              <button type="button" data-km="25">25</button>
+              <button type="button" data-km="50" class="is-active">50</button>
+              <button type="button" data-km="100">100</button>
+              <button type="button" data-km="200">200</button>
+            </div>
+            <button type="button" class="link-btn" id="radius-all" hidden>Appliquer ce rayon à tous les ports</button>
+          </div>
+
+          <div class="actions">
+            <button id="fit" class="btn btn-ghost" type="button" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5m11-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cadrer les ports</button>
+            <button id="reset" class="btn btn-ghost" type="button" disabled><svg class="spin-on-hover" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tout effacer</button>
+          </div>
+          <button id="see-results" class="btn btn-primary" type="button" hidden>Voir les établissements couverts <span aria-hidden="true">→</span></button>
+
+          <p class="data-note">Calcul à vol d’oiseau, sans prise en compte du relief, de la météo ou des restrictions aériennes.</p>
+        </section>
+
+        <!-- ÉTABLISSEMENTS -->
+        <section class="pane" id="pane-results" role="tabpanel" aria-labelledby="tab-results" hidden>
+          <div class="results-toolbar">
+            <div class="filter">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <label for="results-filter" class="sr-only">Filtrer les établissements couverts</label>
+              <input id="results-filter" type="search" placeholder="Filtrer par CSB, district ou région…" autocomplete="off">
+            </div>
+            <button id="export-excel" class="btn-excel" type="button" disabled title="Exporter tous les établissements couverts au format Excel (.xlsx)">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="xl-x" d="m9.5 12 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Excel</span>
+            </button>
+          </div>
+          <div id="results" class="results"></div>
+          <p class="data-note">Une zone administrative colorée contient au moins un CSB couvert ; elle n’est pas nécessairement entièrement dans le rayon. Limites fournies par l’utilisateur, attributions géographiques indicatives.</p>
+        </section>
+
+        <!-- TRAJETS -->
+        <section class="pane" id="pane-routes" role="tabpanel" aria-labelledby="tab-routes" hidden>
+          <div class="step"><span class="step-n">03</span><span>Accessibilité routière</span></div>
+          <p class="route-intro">Calcul local depuis le chef-lieu de chaque district vers les CSB couverts, avec le profil voiture.</p>
+          <button id="route-calculate" class="btn btn-primary btn-wide" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19c3-1 4-4 7-7s6-5 7-7M5 19a2 2 0 1 1 0-.01M19 5a2 2 0 1 1 0-.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Calculer les trajets routiers
+          </button>
+          <div class="progress" id="route-progress" hidden><span id="route-progress-bar"></span></div>
+          <p id="route-status" class="route-status" role="status" aria-live="polite">Choisissez une zone de couverture.</p>
+          <div id="route-summary" class="route-summary" hidden></div>
+          <p class="data-note">Chefs-lieux fournis par l’utilisateur ; coordonnées et limites à vérifier. Rattachement au réseau limité à 1 km ; distances estimées, sans garantie de praticabilité. Les durées ne sont pas affichées faute de données de terrain fiables.</p>
+        </section>
+      </div>
+      <footer class="panel-footer">
+        <span class="copyright">© 2026 Radoniaina Ratovondriaka</span>
+        <span class="panel-footer-app">drone<em>coverage</em></span>
+      </footer>
+    </aside>
+
+    <!-- Indice -->
+    <div class="map-hint reveal" id="map-hint" style="--d:3">
+      <span class="hint-cursor" aria-hidden="true"><i></i></span>
+      Cliquez sur la carte pour placer un drone port
+    </div>
+
+    <!-- Légende -->
+    <div class="legend reveal" id="legend" style="--d:2">
+      <button class="legend-toggle" id="legend-toggle" type="button" aria-expanded="true" aria-controls="legend-body">
+        <span>Légende</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 15 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="legend-body" id="legend-body">
+        <span><i class="lg lg-point"></i>CSB</span>
+        <span><i class="lg lg-covered"></i>CSB couvert (couleur du port)</span>
+        <span><i class="lg lg-area"></i>Rayon d’un drone port</span>
+        <span><i class="lg lg-district"></i>District concerné</span>
+        <span><i class="lg lg-region"></i>Région concernée</span>
+        <span><i class="lg lg-excluded"></i>District exclu</span>
+        <label class="legend-check"><input type="checkbox" id="toggle-labels" checked> Noms des districts</label>
+      </div>
+    </div>
+
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="map-error" class="map-error" role="status" hidden></div>
+    <div class="toasts" id="toasts" aria-hidden="true"></div>
+    <div class="drop-zone" id="drop-zone" hidden>
+      <div class="drop-card">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>Déposez le fichier d’étude</strong>
+        <span>Fichier .json enregistré par Drone Coverage</span>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Remplacer l’étude en cours ?</h2>
+      <p id="confirm-text">L’étude en cours contient des modifications non enregistrées.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" type="submit">Annuler</button>
+        <button class="btn btn-ghost" value="save" type="submit">Enregistrer d’abord</button>
+        <button class="btn btn-danger" value="discard" type="submit">Ouvrir sans enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Rapport imprimable (généré à la demande) -->
+  <article id="print-report" class="print-report" aria-hidden="true"></article>
+</body>
+</html>

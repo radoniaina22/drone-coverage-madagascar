@@ -1,0 +1,2166 @@
+{
+  "type": "FeatureCollection",
+  "name": "chefs_lieux_120_districts_madagascar",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Antananarivo I",
+        "chef_lieu": "Analakely (Antananarivo I)",
+        "latitude": -18.9086,
+        "longitude": 47.5256
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5256,
+          -18.9086
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Antananarivo II",
+        "chef_lieu": "Ambanidia (Antananarivo II)",
+        "latitude": -18.9225,
+        "longitude": 47.5411
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5411,
+          -18.9225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Antananarivo III",
+        "chef_lieu": "Antaninandro (Antananarivo III)",
+        "latitude": -18.9022,
+        "longitude": 47.5297
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5297,
+          -18.9022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Antananarivo IV",
+        "chef_lieu": "Mahamasina (Antananarivo IV)",
+        "latitude": -18.9222,
+        "longitude": 47.5228
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5228,
+          -18.9222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Antananarivo V",
+        "chef_lieu": "Ambatomainty (Antananarivo V)",
+        "latitude": -18.8878,
+        "longitude": 47.5453
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5453,
+          -18.8878
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Antananarivo VI",
+        "chef_lieu": "Ambohimanarina (Antananarivo VI)",
+        "latitude": -18.8683,
+        "longitude": 47.5036
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5036,
+          -18.8683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Antananarivo Atsimondrano",
+        "chef_lieu": "Andoharanofotsy",
+        "latitude": -18.9792,
+        "longitude": 47.5303
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5303,
+          -18.9792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Antananarivo Avaradrano",
+        "chef_lieu": "Sabotsy Namehana",
+        "latitude": -18.8333,
+        "longitude": 47.55
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.55,
+          -18.8333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Ambohidratrimo",
+        "chef_lieu": "Ambohidratrimo",
+        "latitude": -18.8167,
+        "longitude": 47.45
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.45,
+          -18.8167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Andramasina",
+        "chef_lieu": "Andramasina",
+        "latitude": -19.1833,
+        "longitude": 47.5833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5833,
+          -19.1833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Anjozorobe",
+        "chef_lieu": "Anjozorobe",
+        "latitude": -18.4,
+        "longitude": 47.8833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.8833,
+          -18.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Ankazobe",
+        "chef_lieu": "Ankazobe",
+        "latitude": -18.3167,
+        "longitude": 47.1167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.1167,
+          -18.3167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Analamanga",
+        "district": "Manjakandriana",
+        "chef_lieu": "Manjakandriana",
+        "latitude": -18.9167,
+        "longitude": 47.8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.8,
+          -18.9167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Bongolava",
+        "district": "Fenoarivobe",
+        "chef_lieu": "Fenoarivobe",
+        "latitude": -18.45,
+        "longitude": 46.5667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.5667,
+          -18.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Bongolava",
+        "district": "Tsiroanomandidy",
+        "chef_lieu": "Tsiroanomandidy",
+        "latitude": -18.7697,
+        "longitude": 46.0465
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.0465,
+          -18.7697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Itasy",
+        "district": "Arivonimamo",
+        "chef_lieu": "Arivonimamo",
+        "latitude": -19.0167,
+        "longitude": 47.1833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.1833,
+          -19.0167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Itasy",
+        "district": "Miarinarivo",
+        "chef_lieu": "Miarinarivo",
+        "latitude": -18.9587,
+        "longitude": 46.9055
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.9055,
+          -18.9587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Itasy",
+        "district": "Soavinandriana",
+        "chef_lieu": "Soavinandriana",
+        "latitude": -19.1667,
+        "longitude": 46.7333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.7333,
+          -19.1667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Vakinankaratra",
+        "district": "Ambatolampy",
+        "chef_lieu": "Ambatolampy",
+        "latitude": -19.3833,
+        "longitude": 47.4167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4167,
+          -19.3833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Vakinankaratra",
+        "district": "Antanifotsy",
+        "chef_lieu": "Antanifotsy",
+        "latitude": -19.65,
+        "longitude": 47.3167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3167,
+          -19.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Vakinankaratra",
+        "district": "Antsirabe I",
+        "chef_lieu": "Antsirabe",
+        "latitude": -19.8659,
+        "longitude": 47.0333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.0333,
+          -19.8659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Vakinankaratra",
+        "district": "Antsirabe II",
+        "chef_lieu": "Antsirabe",
+        "latitude": -19.8659,
+        "longitude": 47.0333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.0333,
+          -19.8659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Vakinankaratra",
+        "district": "Betafo",
+        "chef_lieu": "Betafo",
+        "latitude": -19.8333,
+        "longitude": 46.85
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.85,
+          -19.8333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Vakinankaratra",
+        "district": "Faratsiho",
+        "chef_lieu": "Faratsiho",
+        "latitude": -19.4,
+        "longitude": 46.95
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.95,
+          -19.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antananarivo",
+        "region": "Vakinankaratra",
+        "district": "Mandoto",
+        "chef_lieu": "Mandoto",
+        "latitude": -19.5667,
+        "longitude": 46.2833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.2833,
+          -19.5667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Diana",
+        "district": "Ambanja",
+        "chef_lieu": "Ambanja",
+        "latitude": -13.6833,
+        "longitude": 48.45
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.45,
+          -13.6833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Diana",
+        "district": "Ambilobe",
+        "chef_lieu": "Ambilobe",
+        "latitude": -13.2,
+        "longitude": 49.05
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.05,
+          -13.2
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Diana",
+        "district": "Antsiranana I",
+        "chef_lieu": "Antsiranana",
+        "latitude": -12.2787,
+        "longitude": 49.2917
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.2917,
+          -12.2787
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Diana",
+        "district": "Antsiranana II",
+        "chef_lieu": "Antsiranana",
+        "latitude": -12.2787,
+        "longitude": 49.2917
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.2917,
+          -12.2787
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Diana",
+        "district": "Nosy-Be",
+        "chef_lieu": "Andoany (Hell-Ville)",
+        "latitude": -13.4,
+        "longitude": 48.2667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.2667,
+          -13.4
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Sava",
+        "district": "Andapa",
+        "chef_lieu": "Andapa",
+        "latitude": -14.65,
+        "longitude": 49.65
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.65,
+          -14.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Sava",
+        "district": "Antalaha",
+        "chef_lieu": "Antalaha",
+        "latitude": -14.9,
+        "longitude": 50.2833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.2833,
+          -14.9
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Sava",
+        "district": "Sambava",
+        "chef_lieu": "Sambava",
+        "latitude": -14.2667,
+        "longitude": 50.1667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.1667,
+          -14.2667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Antsiranana",
+        "region": "Sava",
+        "district": "Vohemar",
+        "chef_lieu": "Vohemar (Iharana)",
+        "latitude": -13.35,
+        "longitude": 50.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.0,
+          -13.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Amoron'i Mania",
+        "district": "Ambatofinandrahana",
+        "chef_lieu": "Ambatofinandrahana",
+        "latitude": -20.55,
+        "longitude": 46.8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.8,
+          -20.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Amoron'i Mania",
+        "district": "Ambositra",
+        "chef_lieu": "Ambositra",
+        "latitude": -20.5303,
+        "longitude": 47.2434
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2434,
+          -20.5303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Amoron'i Mania",
+        "district": "Fandriana",
+        "chef_lieu": "Fandriana",
+        "latitude": -20.2333,
+        "longitude": 47.3833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3833,
+          -20.2333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Amoron'i Mania",
+        "district": "Manandriana",
+        "chef_lieu": "Ambovombe Centre",
+        "latitude": -20.7667,
+        "longitude": 47.0833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.0833,
+          -20.7667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Atsimo-Atsinanana",
+        "district": "Befotaka Atsimo",
+        "chef_lieu": "Befotaka",
+        "latitude": -23.8167,
+        "longitude": 46.9833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.9833,
+          -23.8167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Atsimo-Atsinanana",
+        "district": "Farafangana",
+        "chef_lieu": "Farafangana",
+        "latitude": -22.8222,
+        "longitude": 47.8261
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.8261,
+          -22.8222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Atsimo-Atsinanana",
+        "district": "Midongy Atsimo",
+        "chef_lieu": "Midongy du Sud",
+        "latitude": -23.5833,
+        "longitude": 47.0167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.0167,
+          -23.5833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Atsimo-Atsinanana",
+        "district": "Vangaindrano",
+        "chef_lieu": "Vangaindrano",
+        "latitude": -23.35,
+        "longitude": 47.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6,
+          -23.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Atsimo-Atsinanana",
+        "district": "Vondrozo",
+        "chef_lieu": "Vondrozo",
+        "latitude": -22.8167,
+        "longitude": 47.2833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2833,
+          -22.8167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Haute Matsiatra",
+        "district": "Ambalavao",
+        "chef_lieu": "Ambalavao",
+        "latitude": -21.8333,
+        "longitude": 46.9333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.9333,
+          -21.8333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Haute Matsiatra",
+        "district": "Ambohimahasoa",
+        "chef_lieu": "Ambohimahasoa",
+        "latitude": -21.1167,
+        "longitude": 47.2167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2167,
+          -21.1167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Haute Matsiatra",
+        "district": "Fianarantsoa I",
+        "chef_lieu": "Fianarantsoa",
+        "latitude": -21.4527,
+        "longitude": 47.0857
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.0857,
+          -21.4527
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Haute Matsiatra",
+        "district": "Ikalamavony",
+        "chef_lieu": "Ikalamavony",
+        "latitude": -21.15,
+        "longitude": 46.5833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.5833,
+          -21.15
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Haute Matsiatra",
+        "district": "Isandra",
+        "chef_lieu": "Isorana",
+        "latitude": -21.3833,
+        "longitude": 46.9833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.9833,
+          -21.3833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Haute Matsiatra",
+        "district": "Lalangina",
+        "chef_lieu": "Ambalakely",
+        "latitude": -21.4147,
+        "longitude": 47.2481
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2481,
+          -21.4147
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Haute Matsiatra",
+        "district": "Vohibato",
+        "chef_lieu": "Alakamisy Itenina",
+        "latitude": -21.5667,
+        "longitude": 47.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2,
+          -21.5667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Ihorombe",
+        "district": "Iakora",
+        "chef_lieu": "Iakora",
+        "latitude": -23.1167,
+        "longitude": 46.65
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.65,
+          -23.1167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Ihorombe",
+        "district": "Ihosy",
+        "chef_lieu": "Ihosy",
+        "latitude": -22.4029,
+        "longitude": 46.1258
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.1258,
+          -22.4029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Ihorombe",
+        "district": "Ivohibe",
+        "chef_lieu": "Ivohibe",
+        "latitude": -22.4833,
+        "longitude": 46.8833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.8833,
+          -22.4833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Vatovavy",
+        "district": "Ifanadiana",
+        "chef_lieu": "Ifanadiana",
+        "latitude": -21.3,
+        "longitude": 47.6333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6333,
+          -21.3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Vatovavy",
+        "district": "Mananjary",
+        "chef_lieu": "Mananjary",
+        "latitude": -21.2303,
+        "longitude": 48.3417
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.3417,
+          -21.2303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Vatovavy",
+        "district": "Nosy Varika",
+        "chef_lieu": "Nosy Varika",
+        "latitude": -20.5833,
+        "longitude": 48.5333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.5333,
+          -20.5833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Fitovinany",
+        "district": "Ikongo",
+        "chef_lieu": "Ikongo",
+        "latitude": -21.8833,
+        "longitude": 47.4333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4333,
+          -21.8833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Fitovinany",
+        "district": "Manakara",
+        "chef_lieu": "Manakara",
+        "latitude": -22.1486,
+        "longitude": 48.0106
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.0106,
+          -22.1486
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Fianarantsoa",
+        "region": "Fitovinany",
+        "district": "Vohipeno",
+        "chef_lieu": "Vohipeno",
+        "latitude": -22.35,
+        "longitude": 47.8333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.8333,
+          -22.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Betsiboka",
+        "district": "Kandreho",
+        "chef_lieu": "Kandreho",
+        "latitude": -17.4833,
+        "longitude": 46.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.1,
+          -17.4833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Betsiboka",
+        "district": "Maevatanana",
+        "chef_lieu": "Maevatanana",
+        "latitude": -16.95,
+        "longitude": 46.8333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.8333,
+          -16.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Betsiboka",
+        "district": "Tsaratanana",
+        "chef_lieu": "Tsaratanana",
+        "latitude": -16.8,
+        "longitude": 47.65
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.65,
+          -16.8
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Boeny",
+        "district": "Ambato-Boeny",
+        "chef_lieu": "Ambato-Boeny",
+        "latitude": -16.4667,
+        "longitude": 46.7167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.7167,
+          -16.4667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Boeny",
+        "district": "Mahajanga I",
+        "chef_lieu": "Mahajanga",
+        "latitude": -15.7167,
+        "longitude": 46.3167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.3167,
+          -15.7167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Boeny",
+        "district": "Mahajanga II",
+        "chef_lieu": "Mahajanga",
+        "latitude": -15.7167,
+        "longitude": 46.3167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.3167,
+          -15.7167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Boeny",
+        "district": "Marovoay",
+        "chef_lieu": "Marovoay",
+        "latitude": -16.1167,
+        "longitude": 46.6333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.6333,
+          -16.1167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Boeny",
+        "district": "Mitsinjo",
+        "chef_lieu": "Mitsinjo",
+        "latitude": -16.0,
+        "longitude": 45.8667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.8667,
+          -16.0
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Boeny",
+        "district": "Soalala",
+        "chef_lieu": "Soalala",
+        "latitude": -16.1,
+        "longitude": 45.3167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.3167,
+          -16.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Melaky",
+        "district": "Ambatomainty",
+        "chef_lieu": "Ambatomainty",
+        "latitude": -17.6833,
+        "longitude": 45.6167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.6167,
+          -17.6833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Melaky",
+        "district": "Antsalova",
+        "chef_lieu": "Antsalova",
+        "latitude": -18.6667,
+        "longitude": 44.6167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.6167,
+          -18.6667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Melaky",
+        "district": "Besalampy",
+        "chef_lieu": "Besalampy",
+        "latitude": -16.75,
+        "longitude": 44.4833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.4833,
+          -16.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Melaky",
+        "district": "Maintirano",
+        "chef_lieu": "Maintirano",
+        "latitude": -18.0667,
+        "longitude": 44.0167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0167,
+          -18.0667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Melaky",
+        "district": "Morafenobe",
+        "chef_lieu": "Morafenobe",
+        "latitude": -17.8167,
+        "longitude": 44.9167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.9167,
+          -17.8167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Sofia",
+        "district": "Analalava",
+        "chef_lieu": "Analalava",
+        "latitude": -14.6333,
+        "longitude": 47.75
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.75,
+          -14.6333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Sofia",
+        "district": "Antsohihy",
+        "chef_lieu": "Antsohihy",
+        "latitude": -14.8796,
+        "longitude": 47.9875
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.9875,
+          -14.8796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Sofia",
+        "district": "Bealanana",
+        "chef_lieu": "Bealanana",
+        "latitude": -14.55,
+        "longitude": 48.7333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.7333,
+          -14.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Sofia",
+        "district": "Befandriana Nord",
+        "chef_lieu": "Befandriana Nord",
+        "latitude": -15.2667,
+        "longitude": 48.5333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.5333,
+          -15.2667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Sofia",
+        "district": "Mampikony",
+        "chef_lieu": "Mampikony",
+        "latitude": -16.1,
+        "longitude": 47.6333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6333,
+          -16.1
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Sofia",
+        "district": "Mandritsara",
+        "chef_lieu": "Mandritsara",
+        "latitude": -15.8333,
+        "longitude": 48.8167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.8167,
+          -15.8333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Mahajanga",
+        "region": "Sofia",
+        "district": "Port-Bergé",
+        "chef_lieu": "Boriziny (Port-Bergé)",
+        "latitude": -15.5667,
+        "longitude": 47.6667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6667,
+          -15.5667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Alaotra-Mangoro",
+        "district": "Ambatondrazaka",
+        "chef_lieu": "Ambatondrazaka",
+        "latitude": -17.8333,
+        "longitude": 48.4167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.4167,
+          -17.8333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Alaotra-Mangoro",
+        "district": "Amparafaravola",
+        "chef_lieu": "Amparafaravola",
+        "latitude": -17.5833,
+        "longitude": 48.2167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.2167,
+          -17.5833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Alaotra-Mangoro",
+        "district": "Andilamena",
+        "chef_lieu": "Andilamena",
+        "latitude": -17.0167,
+        "longitude": 48.5833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.5833,
+          -17.0167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Alaotra-Mangoro",
+        "district": "Anosibe An'ala",
+        "chef_lieu": "Anosibe An'ala",
+        "latitude": -19.4333,
+        "longitude": 48.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.2,
+          -19.4333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Alaotra-Mangoro",
+        "district": "Moramanga",
+        "chef_lieu": "Moramanga",
+        "latitude": -18.95,
+        "longitude": 48.2333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.2333,
+          -18.95
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Analanjirofo",
+        "district": "Fénérive Est",
+        "chef_lieu": "Fenoarivo Atsinanana",
+        "latitude": -17.3667,
+        "longitude": 49.4167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4167,
+          -17.3667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Analanjirofo",
+        "district": "Sainte-Marie",
+        "chef_lieu": "Ambodifotatra (Nosy Boraha)",
+        "latitude": -16.9833,
+        "longitude": 49.85
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.85,
+          -16.9833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Analanjirofo",
+        "district": "Soanierana Ivongo",
+        "chef_lieu": "Soanierana Ivongo",
+        "latitude": -16.9167,
+        "longitude": 49.5833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5833,
+          -16.9167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Analanjirofo",
+        "district": "Vavatenina",
+        "chef_lieu": "Vavatenina",
+        "latitude": -17.4667,
+        "longitude": 49.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.2,
+          -17.4667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Ambatosoa",
+        "district": "Mananara-Nord",
+        "chef_lieu": "Mananara Avaratra",
+        "latitude": -16.1667,
+        "longitude": 49.7667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.7667,
+          -16.1667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Ambatosoa",
+        "district": "Maroantsetra",
+        "chef_lieu": "Maroantsetra",
+        "latitude": -15.4369,
+        "longitude": 49.7387
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.7387,
+          -15.4369
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Atsinanana",
+        "district": "Antanambao Manampotsy",
+        "chef_lieu": "Antanambao Manampotsy",
+        "latitude": -19.45,
+        "longitude": 48.5667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.5667,
+          -19.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Atsinanana",
+        "district": "Brickaville",
+        "chef_lieu": "Vohibinany (Brickaville)",
+        "latitude": -18.8167,
+        "longitude": 49.0667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.0667,
+          -18.8167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Atsinanana",
+        "district": "Mahanoro",
+        "chef_lieu": "Mahanoro",
+        "latitude": -19.9,
+        "longitude": 48.8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.8,
+          -19.9
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Atsinanana",
+        "district": "Marolambo",
+        "chef_lieu": "Marolambo",
+        "latitude": -20.05,
+        "longitude": 48.1167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.1167,
+          -20.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Atsinanana",
+        "district": "Toamasina I",
+        "chef_lieu": "Toamasina",
+        "latitude": -18.1492,
+        "longitude": 49.4023
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4023,
+          -18.1492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Atsinanana",
+        "district": "Toamasina II",
+        "chef_lieu": "Toamasina",
+        "latitude": -18.1492,
+        "longitude": 49.4023
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4023,
+          -18.1492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toamasina",
+        "region": "Atsinanana",
+        "district": "Vatomandry",
+        "chef_lieu": "Vatomandry",
+        "latitude": -19.3333,
+        "longitude": 48.9833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.9833,
+          -19.3333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Androy",
+        "district": "Ambovombe-Androy",
+        "chef_lieu": "Ambovombe",
+        "latitude": -25.1784,
+        "longitude": 46.0872
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.0872,
+          -25.1784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Androy",
+        "district": "Antanimora Sud",
+        "chef_lieu": "Antanimora Sud",
+        "latitude": -24.8167,
+        "longitude": 45.6667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.6667,
+          -24.8167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Androy",
+        "district": "Bekily",
+        "chef_lieu": "Bekily",
+        "latitude": -24.2167,
+        "longitude": 45.3167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.3167,
+          -24.2167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Androy",
+        "district": "Beloha-Androy",
+        "chef_lieu": "Beloha",
+        "latitude": -25.1667,
+        "longitude": 45.05
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.05,
+          -25.1667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Androy",
+        "district": "Tsihombe",
+        "chef_lieu": "Tsihombe",
+        "latitude": -25.3167,
+        "longitude": 45.4833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.4833,
+          -25.3167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Anosy",
+        "district": "Amboasary-Atsimo",
+        "chef_lieu": "Amboasary Sud",
+        "latitude": -25.0333,
+        "longitude": 46.3833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.3833,
+          -25.0333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Anosy",
+        "district": "Betroka",
+        "chef_lieu": "Betroka",
+        "latitude": -23.2667,
+        "longitude": 46.0833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.0833,
+          -23.2667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Anosy",
+        "district": "Tôlanaro",
+        "chef_lieu": "Tôlanaro (Fort-Dauphin)",
+        "latitude": -25.0325,
+        "longitude": 46.992
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.992,
+          -25.0325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Ampanihy Ouest",
+        "chef_lieu": "Ampanihy",
+        "latitude": -24.7,
+        "longitude": 44.75
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.75,
+          -24.7
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Ankazoabo Sud",
+        "chef_lieu": "Ankazoabo",
+        "latitude": -22.2833,
+        "longitude": 44.5167
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5167,
+          -22.2833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Benenitra",
+        "chef_lieu": "Benenitra",
+        "latitude": -23.45,
+        "longitude": 45.0833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.0833,
+          -23.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Beroroha",
+        "chef_lieu": "Beroroha",
+        "latitude": -21.6667,
+        "longitude": 45.1667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.1667,
+          -21.6667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Betioky Sud",
+        "chef_lieu": "Betioky",
+        "latitude": -23.7167,
+        "longitude": 44.3833
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3833,
+          -23.7167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Morombe",
+        "chef_lieu": "Morombe",
+        "latitude": -21.75,
+        "longitude": 43.3667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.3667,
+          -21.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Sakaraha",
+        "chef_lieu": "Sakaraha",
+        "latitude": -22.9167,
+        "longitude": 44.5333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5333,
+          -22.9167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Toliara I",
+        "chef_lieu": "Toliara",
+        "latitude": -23.35,
+        "longitude": 43.6667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6667,
+          -23.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Atsimo-Andrefana",
+        "district": "Toliara II",
+        "chef_lieu": "Toliara",
+        "latitude": -23.35,
+        "longitude": 43.6667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6667,
+          -23.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Menabe",
+        "district": "Belo-sur-Tsiribihina",
+        "chef_lieu": "Belo-sur-Tsiribihina",
+        "latitude": -19.7,
+        "longitude": 44.55
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.55,
+          -19.7
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Menabe",
+        "district": "Mahabo",
+        "chef_lieu": "Mahabo",
+        "latitude": -20.3833,
+        "longitude": 44.6667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.6667,
+          -20.3833
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Menabe",
+        "district": "Manja",
+        "chef_lieu": "Manja",
+        "latitude": -21.4333,
+        "longitude": 44.3333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3333,
+          -21.4333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Menabe",
+        "district": "Miandrivazo",
+        "chef_lieu": "Miandrivazo",
+        "latitude": -19.5167,
+        "longitude": 45.4667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.4667,
+          -19.5167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "province": "Toliara",
+        "region": "Menabe",
+        "district": "Morondava",
+        "chef_lieu": "Morondava",
+        "latitude": -20.2887,
+        "longitude": 44.3178
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3178,
+          -20.2887
+        ]
+      }
+    }
+  ]
+}

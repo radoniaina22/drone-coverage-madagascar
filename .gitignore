@@ -1,0 +1,8 @@
+# Moteur routier OSRM local (740 Mo, fichiers > 100 Mo) : à régénérer, voir README
+data/osrm/
+
+# Fichiers locaux
+.claude/settings.local.json
+Thumbs.db
+Desktop.ini
+.DS_Store
